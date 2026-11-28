@@ -1,0 +1,702 @@
+name: Update Hysteria2 VPN Servers
+
+on:
+  schedule:
+    - cron: "45 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Ignore the 48-hour interval"
+        type: boolean
+        default: true
+
+concurrency:
+  group: update-hysteria2
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check 48-hour interval
+        id: interval
+        shell: bash
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+        run: |
+          python - <<'PY'
+          from datetime import datetime, timezone, timedelta
+          from pathlib import Path
+          import os
+
+          stamp = Path(".github/server-update-last-success.txt")
+          now = datetime.now(timezone.utc)
+          run_update = True
+
+          if stamp.exists():
+              raw = stamp.read_text(encoding="utf-8").strip()
+              try:
+                  previous = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+                  if previous.tzinfo is None:
+                      previous = previous.replace(tzinfo=timezone.utc)
+                  elapsed = now - previous.astimezone(timezone.utc)
+                  run_update = elapsed >= timedelta(hours=48)
+                  print(f"Last successful update: {previous.isoformat()}")
+                  print(f"Elapsed: {elapsed}")
+                  print("48 hours passed." if run_update else "Less than 48 hours; skipping.")
+              except ValueError:
+                  print("Invalid timestamp; running update.")
+                  run_update = True
+          else:
+              print("No previous successful update timestamp; running update.")
+
+          if os.environ.get("FORCE", "").lower() == "true":
+              print("Manual force enabled.")
+              run_update = True
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"should_run={'true' if run_update else 'false'}\n")
+          PY
+
+      - name: Download Hysteria2 subscriptions
+        if: steps.interval.outputs.should_run == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/hy2_sources
+
+          python - <<'PY'
+          import json
+          import os
+          import urllib.request
+          from pathlib import Path
+
+          OUT = Path("/tmp/hy2_sources")
+          headers = {
+              "User-Agent": "AuraOne-HY2-Updater",
+              "Authorization": f"Bearer {os.environ.get('GH_TOKEN', '')}",
+          }
+
+          sources = []
+
+          # Source 1: country-specific subscriptions from Au1rxx.
+          api = "https://api.github.com/repos/Au1rxx/free-vpn-subscriptions/contents/output/by-country"
+          try:
+              req = urllib.request.Request(api, headers=headers)
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  entries = json.loads(response.read().decode("utf-8"))
+
+              for entry in entries:
+                  name = entry.get("name", "")
+                  if not (name.startswith("v2ray-base64-") and name.endswith(".txt")):
+                      continue
+                  country = name[len("v2ray-base64-"):-4].lower()
+                  url = entry.get("download_url")
+                  if url:
+                      sources.append({
+                          "name": name,
+                          "country": country,
+                          "url": url,
+                      })
+              print(f"Au1rxx: found {len(sources)} country subscription files.")
+          except Exception as exc:
+              print(f"WARNING: Could not list Au1rxx country files: {exc}")
+
+          # Sources 2 and 3: dedicated Hysteria2 subscriptions.
+          sources.extend([
+              {
+                  "name": "matin-ghanbari-hysteria2.txt",
+                  "country": "",
+                  "url": "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/filtered/subs/hysteria2.txt",
+              },
+              {
+                  "name": "morpheusadam-hysteria2.txt",
+                  "country": "",
+                  "url": "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/hysteria2.txt",
+              },
+          ])
+
+          downloaded = 0
+          manifest = []
+
+          for index, source in enumerate(sources):
+              try:
+                  req = urllib.request.Request(
+                      source["url"],
+                      headers={"User-Agent": "AuraOne-HY2-Updater"},
+                  )
+                  with urllib.request.urlopen(req, timeout=45) as response:
+                      content = response.read().decode("utf-8", errors="replace")
+
+                  if not content.strip():
+                      print(f"Skipping empty source: {source['name']}")
+                      continue
+
+                  filename = f"{index:04d}.txt"
+                  (OUT / filename).write_text(content, encoding="utf-8")
+                  manifest.append({
+                      "file": filename,
+                      "name": source["name"],
+                      "country": source["country"],
+                  })
+                  downloaded += 1
+                  print(f"Downloaded: {source['name']} ({len(content)} chars)")
+              except Exception as exc:
+                  print(f"WARNING: Failed source {source['name']}: {exc}")
+
+          (OUT / "manifest.json").write_text(
+              json.dumps(manifest, ensure_ascii=False, indent=2),
+              encoding="utf-8",
+          )
+
+          print(f"Downloaded {downloaded} source files.")
+          if downloaded == 0:
+              raise SystemExit("No subscription sources could be downloaded.")
+          PY
+
+      - name: Install sing-box
+        if: steps.interval.outputs.should_run == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          SB_VERSION="1.12.0"
+
+          curl -fsSL \
+            "https://github.com/SagerNet/sing-box/releases/download/v${SB_VERSION}/sing-box-${SB_VERSION}-linux-amd64.tar.gz" \
+            -o /tmp/sing-box.tar.gz
+
+          tar -xzf /tmp/sing-box.tar.gz -C /tmp
+          sudo install -m 755 \
+            "/tmp/sing-box-${SB_VERSION}-linux-amd64/sing-box" \
+            /usr/local/bin/sing-box
+
+          sing-box version
+
+      - name: Collect, deduplicate, test and select 100+ HY2 servers
+        if: steps.interval.outputs.should_run == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python - <<'PY'
+          import base64
+          import ipaddress
+          import json
+          import os
+          import re
+          import shutil
+          import socket
+          import subprocess
+          import tempfile
+          import time
+          import urllib.parse
+          import urllib.request
+          from collections import defaultdict
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+
+          SOURCE_DIR = Path("/tmp/hy2_sources")
+          MANIFEST = json.loads((SOURCE_DIR / "manifest.json").read_text(encoding="utf-8"))
+          CANDIDATES_FILE = Path("/tmp/hy2_candidates.json")
+          OUTPUT = Path("services.json")
+          SING_BOX = "/usr/local/bin/sing-box"
+
+          MIN_SERVERS = 100
+          MAX_CANDIDATES = 1800
+          WORKERS = 40
+          BASE_PORT = 20000
+          CURL_TIMEOUT = 12
+
+          GENERATE_204_URLS = (
+              "https://www.gstatic.com/generate_204",
+              "https://cp.cloudflare.com/generate_204",
+          )
+          IP_ECHO_URLS = (
+              "https://api.ipify.org",
+              "https://ifconfig.me/ip",
+          )
+
+          COUNTRY_NAMES = {
+              "us": "United States", "gb": "United Kingdom", "uk": "United Kingdom",
+              "ca": "Canada", "de": "Germany", "fr": "France", "nl": "Netherlands",
+              "jp": "Japan", "sg": "Singapore", "hk": "Hong Kong", "kr": "South Korea",
+              "tw": "Taiwan", "in": "India", "ae": "United Arab Emirates",
+              "au": "Australia", "es": "Spain", "it": "Italy", "pl": "Poland",
+              "se": "Sweden", "fi": "Finland", "ro": "Romania", "id": "Indonesia",
+              "my": "Malaysia", "th": "Thailand", "vn": "Vietnam", "br": "Brazil",
+              "mx": "Mexico", "ch": "Switzerland", "at": "Austria", "be": "Belgium",
+              "dk": "Denmark", "no": "Norway", "cz": "Czechia", "ua": "Ukraine",
+              "tr": "Türkiye", "ru": "Russia", "il": "Israel", "za": "South Africa",
+              "pt": "Portugal", "gr": "Greece", "ie": "Ireland", "nz": "New Zealand",
+              "ph": "Philippines", "pk": "Pakistan", "bd": "Bangladesh",
+              "ar": "Argentina", "cl": "Chile", "co": "Colombia", "pe": "Peru",
+              "lu": "Luxembourg", "is": "Iceland", "sk": "Slovakia", "hu": "Hungary",
+              "bg": "Bulgaria", "hr": "Croatia", "si": "Slovenia", "rs": "Serbia",
+              "lt": "Lithuania", "lv": "Latvia", "ee": "Estonia", "md": "Moldova",
+              "cy": "Cyprus", "mt": "Malta", "al": "Albania", "ba": "Bosnia",
+              "mk": "North Macedonia", "me": "Montenegro",
+          }
+
+          def decode_subscription(raw):
+              raw = raw.strip()
+              if not raw:
+                  return []
+
+              lines = [line.strip() for line in raw.splitlines() if line.strip()]
+              if any(line.lower().startswith(("hysteria2://", "hy2://")) for line in lines):
+                  return lines
+
+              compact = re.sub(r"\s+", "", raw)
+              compact = compact.replace("-", "+").replace("_", "/")
+              compact += "=" * (-len(compact) % 4)
+              try:
+                  decoded = base64.b64decode(compact).decode("utf-8", errors="ignore")
+                  decoded_lines = [line.strip() for line in decoded.splitlines() if line.strip()]
+                  if any(line.lower().startswith(("hysteria2://", "hy2://")) for line in decoded_lines):
+                      return decoded_lines
+              except Exception:
+                  pass
+              return []
+
+          def parse_hy2(uri):
+              uri = uri.strip()
+              if uri.lower().startswith("hy2://"):
+                  uri = "hysteria2://" + uri[6:]
+
+              parsed = urllib.parse.urlsplit(uri)
+              if parsed.scheme.lower() != "hysteria2":
+                  raise ValueError("not a Hysteria2 URI")
+
+              host = parsed.hostname
+              port = parsed.port
+              if not host or not port:
+                  raise ValueError("missing server host or port")
+
+              # Hysteria2 URI userinfo is the server password.
+              password = urllib.parse.unquote(parsed.username or "")
+              if not password:
+                  raise ValueError("missing password")
+
+              q = urllib.parse.parse_qs(parsed.query, keep_blank_values=True)
+              q = {key.lower(): values[-1] for key, values in q.items()}
+
+              sni = (
+                  q.get("sni") or q.get("peer") or
+                  q.get("servername") or host
+              )
+              insecure = str(q.get("insecure", q.get("allowinsecure", "0"))).lower() in (
+                  "1", "true", "yes"
+              )
+
+              tls = {
+                  "enabled": True,
+                  "server_name": urllib.parse.unquote(sni),
+              }
+              if insecure:
+                  tls["insecure"] = True
+
+              if q.get("alpn"):
+                  tls["alpn"] = [
+                      item for item in urllib.parse.unquote(q["alpn"]).split(",") if item
+                  ]
+
+              outbound = {
+                  "type": "hysteria2",
+                  "tag": "proxy",
+                  "server": host,
+                  "server_port": port,
+                  "password": password,
+                  "tls": tls,
+              }
+
+              obfs = q.get("obfs", "").lower()
+              if obfs:
+                  if obfs != "salamander":
+                      raise ValueError(f"unsupported HY2 obfs: {obfs}")
+                  obfs_password = q.get("obfs-password") or q.get("obfs_password")
+                  if not obfs_password:
+                      raise ValueError("salamander obfs has no password")
+                  outbound["obfs"] = {
+                      "type": "salamander",
+                      "password": urllib.parse.unquote(obfs_password),
+                  }
+
+              # Stable endpoint identity for deduplication.
+              endpoint = f"{host.lower()}:{port}"
+              return outbound, host, port, endpoint
+
+          def resolve_ip(host):
+              try:
+                  return str(ipaddress.ip_address(host))
+              except ValueError:
+                  pass
+              try:
+                  infos = socket.getaddrinfo(host, None, type=socket.SOCK_STREAM)
+                  for info in infos:
+                      address = info[4][0].split("%")[0]
+                      try:
+                          return str(ipaddress.ip_address(address))
+                      except ValueError:
+                          continue
+              except Exception:
+                  pass
+              return None
+
+          candidates = []
+          seen_uris = set()
+          seen_endpoints = set()
+          rejected = 0
+
+          for source in MANIFEST:
+              path = SOURCE_DIR / source["file"]
+              raw = path.read_text(encoding="utf-8", errors="ignore")
+              for line in decode_subscription(raw):
+                  uri = line.strip()
+                  if not uri.lower().startswith(("hysteria2://", "hy2://")):
+                      continue
+                  if uri in seen_uris:
+                      continue
+                  try:
+                      outbound, host, port, endpoint = parse_hy2(uri)
+                  except Exception:
+                      rejected += 1
+                      continue
+
+                  if endpoint in seen_endpoints:
+                      continue
+
+                  seen_uris.add(uri)
+                  seen_endpoints.add(endpoint)
+                  candidates.append({
+                      "protocol": "hysteria2",
+                      "config": uri,
+                      "outbound": outbound,
+                      "host": host,
+                      "port": port,
+                      "endpoint": endpoint,
+                      "countryCode": (source.get("country") or "").lower(),
+                  })
+
+          print(f"Parsed unique HY2 candidates: {len(candidates)}")
+          print(f"Rejected invalid/unsupported HY2 links: {rejected}")
+
+          if not candidates:
+              raise SystemExit("No valid Hysteria2 candidates found.")
+
+          # Geolocate endpoints that did not come from country-specific files.
+          # This helps distribute selected servers across countries.
+          need_geo = {}
+          for item in candidates:
+              if not item["countryCode"]:
+                  ip = resolve_ip(item["host"])
+                  if ip:
+                      item["server_ip"] = ip
+                      need_geo[ip] = None
+
+          geo_ips = list(need_geo)
+          for start in range(0, len(geo_ips), 100):
+              batch = geo_ips[start:start + 100]
+              try:
+                  request = urllib.request.Request(
+                      "http://ip-api.com/batch?fields=status,message,query,countryCode",
+                      data=json.dumps([{"query": ip} for ip in batch]).encode("utf-8"),
+                      headers={
+                          "Content-Type": "application/json",
+                          "User-Agent": "AuraOne-HY2-Updater",
+                      },
+                      method="POST",
+                  )
+                  with urllib.request.urlopen(request, timeout=25) as response:
+                      results = json.loads(response.read().decode("utf-8"))
+                  for result in results:
+                      if result.get("status") == "success":
+                          need_geo[result.get("query")] = (result.get("countryCode") or "").lower()
+              except Exception as exc:
+                  print(f"WARNING: IP geolocation batch failed: {exc}")
+
+          for item in candidates:
+              if not item["countryCode"]:
+                  item["countryCode"] = need_geo.get(item.get("server_ip"), "") or "xx"
+
+          # Prefer one candidate per endpoint, then test a broad pool.
+          candidates = candidates[:MAX_CANDIDATES]
+          print(f"Candidates queued for live testing: {len(candidates)}")
+
+          def run_curl(url, port=None, write_out=None):
+              cmd = [
+                  "curl", "-sS", "--connect-timeout", "8",
+                  "--max-time", str(CURL_TIMEOUT),
+              ]
+              if port is not None:
+                  cmd += ["--socks5-hostname", f"127.0.0.1:{port}"]
+              if write_out:
+                  cmd += ["-o", "/dev/null", "-w", write_out]
+              cmd.append(url)
+              result = subprocess.run(cmd, capture_output=True, text=True)
+              if result.returncode != 0:
+                  return None
+              return result.stdout.strip()
+
+          def get_public_ip(port=None):
+              for url in IP_ECHO_URLS:
+                  output = run_curl(url, port)
+                  if output:
+                      try:
+                          return str(ipaddress.ip_address(output.strip()))
+                      except ValueError:
+                          continue
+              return None
+
+          direct_ip = get_public_ip()
+          print(f"Runner public IP detected: {direct_ip or 'unknown'}")
+
+          work_dir = tempfile.mkdtemp(prefix="hy2_singbox_")
+
+          def test_server(index_and_item):
+              index, item = index_and_item
+              local_port = BASE_PORT + index
+              config_path = os.path.join(work_dir, f"{index}.json")
+              config = {
+                  "log": {"level": "error"},
+                  "inbounds": [{
+                      "type": "socks",
+                      "tag": "in",
+                      "listen": "127.0.0.1",
+                      "listen_port": local_port,
+                  }],
+                  "outbounds": [
+                      item["outbound"],
+                      {"type": "direct", "tag": "direct"},
+                  ],
+                  "route": {"final": "proxy"},
+              }
+
+              try:
+                  with open(config_path, "w", encoding="utf-8") as file:
+                      json.dump(config, file)
+
+                  process = subprocess.Popen(
+                      [SING_BOX, "run", "-c", config_path],
+                      stdout=subprocess.DEVNULL,
+                      stderr=subprocess.DEVNULL,
+                  )
+
+                  try:
+                      ready = False
+                      for _ in range(40):
+                          if process.poll() is not None:
+                              return None, "bad-config"
+                          try:
+                              socket.create_connection(
+                                  ("127.0.0.1", local_port), timeout=0.25
+                              ).close()
+                              ready = True
+                              break
+                          except OSError:
+                              time.sleep(0.15)
+
+                      if not ready:
+                          return None, "core-not-ready"
+
+                      latencies = []
+                      for url in GENERATE_204_URLS:
+                          output = run_curl(
+                              url, local_port, "%{http_code} %{time_total}"
+                          )
+                          if not output:
+                              return None, "no-traffic"
+                          code, _, seconds = output.partition(" ")
+                          if code != "204":
+                              return None, f"http-{code or 'error'}"
+                          latencies.append(float(seconds) * 1000)
+
+                      proxy_ip = get_public_ip(local_port)
+                      if not proxy_ip:
+                          return None, "no-ip-echo"
+                      if direct_ip and proxy_ip == direct_ip:
+                          return None, "traffic-not-proxied"
+
+                      return round(sum(latencies) / len(latencies)), "ok"
+                  finally:
+                      process.terminate()
+                      try:
+                          process.wait(timeout=3)
+                      except subprocess.TimeoutExpired:
+                          process.kill()
+              except Exception:
+                  return None, "test-error"
+
+          started = time.time()
+          working = []
+          stats = defaultdict(int)
+
+          with ThreadPoolExecutor(max_workers=WORKERS) as executor:
+              results = executor.map(test_server, enumerate(candidates))
+              for item, (latency, status) in zip(candidates, results):
+                  stats[status] += 1
+                  if status == "ok":
+                      item["latency"] = latency
+                      working.append(item)
+
+          shutil.rmtree(work_dir, ignore_errors=True)
+
+          print(f"Live tests completed in {time.time() - started:.0f}s")
+          print(f"Test results: {dict(stats)}")
+          print(f"Working HY2 servers: {len(working)}")
+
+          if len(working) < MIN_SERVERS:
+              raise SystemExit(
+                  f"Only {len(working)} working HY2 servers; "
+                  f"at least {MIN_SERVERS} are required. services.json was not changed."
+              )
+
+          # Country diversity: select round-robin from country groups, preferring
+          # lower latency. Aim for up to 10 per country before using overflow.
+          by_country = defaultdict(list)
+          for item in working:
+              by_country[item["countryCode"] or "xx"].append(item)
+
+          for country in by_country:
+              by_country[country].sort(
+                  key=lambda item: (item["latency"], item["host"], item["port"])
+              )
+
+          selected = []
+          selected_ids = set()
+          countries = sorted(by_country)
+
+          for round_index in range(10):
+              for country in countries:
+                  bucket = by_country[country]
+                  if round_index < len(bucket):
+                      item = bucket[round_index]
+                      selected.append(item)
+                      selected_ids.add(item["endpoint"])
+                      if len(selected) >= MIN_SERVERS:
+                          break
+              if len(selected) >= MIN_SERVERS:
+                  break
+
+          # If fewer than 100 were reached due to limited country variety,
+          # fill with the fastest remaining unique endpoints.
+          if len(selected) < MIN_SERVERS:
+              remaining = [
+                  item for item in working
+                  if item["endpoint"] not in selected_ids
+              ]
+              remaining.sort(key=lambda item: item["latency"])
+              selected.extend(remaining[:MIN_SERVERS - len(selected)])
+
+          if len(selected) < MIN_SERVERS:
+              raise SystemExit("Could not select 100 unique working HY2 servers.")
+
+          # Final ordering by country, then latency.
+          selected.sort(
+              key=lambda item: (
+                  item["countryCode"],
+                  item["latency"],
+                  item["host"],
+              )
+          )
+
+          country_counts = defaultdict(int)
+          output = []
+
+          for item in selected:
+              country = item["countryCode"] or "xx"
+              country_counts[country] += 1
+              country_name = COUNTRY_NAMES.get(country, country.upper() if country != "xx" else "Unknown")
+              output.append({
+                  "name": f"{country_name} {country_counts[country]}",
+                  "config": item["config"],
+                  "countryCode": country,
+              })
+
+          OUTPUT.write_text(
+              json.dumps(output, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+
+          print("")
+          print("Selected servers by country:")
+          print(json.dumps(dict(sorted(country_counts.items())), indent=2))
+          print(f"Saved {len(output)} working, unique Hysteria2 servers to {OUTPUT}.")
+          PY
+
+      - name: Show generated JSON summary
+        if: steps.interval.outputs.should_run == 'true'
+        run: |
+          python - <<'PY'
+          import json
+          with open("services.json", "r", encoding="utf-8") as file:
+              servers = json.load(file)
+          print(f"Total servers: {len(servers)}")
+          print(json.dumps(
+              [{"name": item["name"], "countryCode": item["countryCode"]}
+               for item in servers],
+              ensure_ascii=False,
+              indent=2,
+          ))
+          PY
+
+      - name: Record successful update time
+        if: steps.interval.outputs.should_run == 'true'
+        shell: bash
+        run: |
+          mkdir -p .github
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > .github/server-update-last-success.txt
+
+      - name: Commit changes
+        if: steps.interval.outputs.should_run == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add services.json .github/server-update-last-success.txt
+
+          if git diff --cached --quiet; then
+            echo "No changes detected."
+            exit 0
+          fi
+
+          git commit -m "Update Hysteria2 VPN servers"
+
+      - name: Rebase and push
+        if: steps.interval.outputs.should_run == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for i in {1..5}; do
+            echo "Push attempt $i..."
+            git fetch origin main
+
+            if git rebase origin/main; then
+              if git push origin HEAD:main; then
+                echo "Push successful."
+                exit 0
+              fi
+            else
+              git rebase --abort || true
+            fi
+
+            echo "Push failed. Retrying..."
+            sleep 5
+          done
+
+          echo "Failed to push after 5 attempts."
+          exit 1
