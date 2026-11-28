@@ -20,7 +20,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
 
     steps:
       - name: Checkout repository
@@ -114,7 +114,8 @@ jobs:
           except Exception as exc:
               print(f"WARNING: Could not list Au1rxx country files: {exc}")
 
-          # Sources 2 and 3: dedicated Hysteria2 subscriptions.
+          # Sources 2+: dedicated Hysteria2 subscriptions.
+          # Add more sources here to raise the number of live servers.
           sources.extend([
               {
                   "name": "matin-ghanbari-hysteria2.txt",
@@ -184,7 +185,7 @@ jobs:
 
           sing-box version
 
-      - name: Collect, deduplicate, test and select 100+ HY2 servers
+      - name: Collect, deduplicate, test and select HY2 servers
         if: steps.interval.outputs.should_run == 'true'
         shell: bash
         run: |
@@ -209,15 +210,16 @@ jobs:
 
           SOURCE_DIR = Path("/tmp/hy2_sources")
           MANIFEST = json.loads((SOURCE_DIR / "manifest.json").read_text(encoding="utf-8"))
-          CANDIDATES_FILE = Path("/tmp/hy2_candidates.json")
           OUTPUT = Path("services.json")
           SING_BOX = "/usr/local/bin/sing-box"
 
-          MIN_SERVERS = 100
-          MAX_CANDIDATES = 1800
+          TARGET_SERVERS = 100      # desired number of servers
+          MIN_SERVERS = 40          # hard minimum: below this, services.json is NOT changed
+          MAX_CANDIDATES = 3000
           WORKERS = 40
           BASE_PORT = 20000
           CURL_TIMEOUT = 12
+          ATTEMPTS = 2              # each check is retried once
 
           GENERATE_204_URLS = (
               "https://www.gstatic.com/generate_204",
@@ -395,8 +397,11 @@ jobs:
           if not candidates:
               raise SystemExit("No valid Hysteria2 candidates found.")
 
+          # Test a broad pool (country-tagged candidates first are kept as-is).
+          candidates = candidates[:MAX_CANDIDATES]
+          print(f"Candidates queued for live testing: {len(candidates)}")
+
           # Geolocate endpoints that did not come from country-specific files.
-          # This helps distribute selected servers across countries.
           need_geo = {}
           for item in candidates:
               if not item["countryCode"]:
@@ -405,34 +410,33 @@ jobs:
                       item["server_ip"] = ip
                       need_geo[ip] = None
 
-          geo_ips = list(need_geo)
-          for start in range(0, len(geo_ips), 100):
-              batch = geo_ips[start:start + 100]
-              try:
-                  request = urllib.request.Request(
-                      "http://ip-api.com/batch?fields=status,message,query,countryCode",
-                      data=json.dumps([{"query": ip} for ip in batch]).encode("utf-8"),
-                      headers={
-                          "Content-Type": "application/json",
-                          "User-Agent": "AuraOne-HY2-Updater",
-                      },
-                      method="POST",
-                  )
-                  with urllib.request.urlopen(request, timeout=25) as response:
-                      results = json.loads(response.read().decode("utf-8"))
-                  for result in results:
-                      if result.get("status") == "success":
-                          need_geo[result.get("query")] = (result.get("countryCode") or "").lower()
-              except Exception as exc:
-                  print(f"WARNING: IP geolocation batch failed: {exc}")
+          def geolocate(ips):
+              ips = list(ips)
+              for start in range(0, len(ips), 100):
+                  batch = ips[start:start + 100]
+                  try:
+                      request = urllib.request.Request(
+                          "http://ip-api.com/batch?fields=status,message,query,countryCode",
+                          data=json.dumps([{"query": ip} for ip in batch]).encode("utf-8"),
+                          headers={
+                              "Content-Type": "application/json",
+                              "User-Agent": "AuraOne-HY2-Updater",
+                          },
+                          method="POST",
+                      )
+                      with urllib.request.urlopen(request, timeout=25) as response:
+                          results = json.loads(response.read().decode("utf-8"))
+                      for result in results:
+                          if result.get("status") == "success":
+                              need_geo[result.get("query")] = (result.get("countryCode") or "").lower()
+                  except Exception as exc:
+                      print(f"WARNING: IP geolocation batch failed: {exc}")
+
+          geolocate(need_geo)
 
           for item in candidates:
               if not item["countryCode"]:
                   item["countryCode"] = need_geo.get(item.get("server_ip"), "") or "xx"
-
-          # Prefer one candidate per endpoint, then test a broad pool.
-          candidates = candidates[:MAX_CANDIDATES]
-          print(f"Candidates queued for live testing: {len(candidates)}")
 
           def run_curl(url, port=None, write_out=None):
               cmd = [
@@ -463,6 +467,20 @@ jobs:
           print(f"Runner public IP detected: {direct_ip or 'unknown'}")
 
           work_dir = tempfile.mkdtemp(prefix="hy2_singbox_")
+
+          def check_204(url, port):
+              """Return latency in ms, or None. Retries once (first QUIC handshake may drop)."""
+              for _ in range(ATTEMPTS):
+                  output = run_curl(url, port, "%{http_code} %{time_total}")
+                  if not output:
+                      continue
+                  code, _, seconds = output.partition(" ")
+                  if code == "204":
+                      try:
+                          return float(seconds) * 1000
+                      except ValueError:
+                          continue
+              return None
 
           def test_server(index_and_item):
               index, item = index_and_item
@@ -512,17 +530,16 @@ jobs:
 
                       latencies = []
                       for url in GENERATE_204_URLS:
-                          output = run_curl(
-                              url, local_port, "%{http_code} %{time_total}"
-                          )
-                          if not output:
+                          latency = check_204(url, local_port)
+                          if latency is None:
                               return None, "no-traffic"
-                          code, _, seconds = output.partition(" ")
-                          if code != "204":
-                              return None, f"http-{code or 'error'}"
-                          latencies.append(float(seconds) * 1000)
+                          latencies.append(latency)
 
-                      proxy_ip = get_public_ip(local_port)
+                      proxy_ip = None
+                      for _ in range(ATTEMPTS):
+                          proxy_ip = get_public_ip(local_port)
+                          if proxy_ip:
+                              break
                       if not proxy_ip:
                           return None, "no-ip-echo"
                       if direct_ip and proxy_ip == direct_ip:
@@ -550,11 +567,56 @@ jobs:
                       item["latency"] = latency
                       working.append(item)
 
+          print(f"Live tests of new candidates done in {time.time() - started:.0f}s")
+          print(f"Test results: {dict(stats)}")
+          print(f"Working HY2 servers from new candidates: {len(working)}")
+
+          # ------------------------------------------------------------
+          # Re-test the servers from the previous services.json and keep
+          # the ones that still work (so the list does not shrink).
+          # ------------------------------------------------------------
+          if OUTPUT.exists():
+              try:
+                  old_entries = json.loads(OUTPUT.read_text(encoding="utf-8"))
+                  tested_endpoints = {c["endpoint"] for c in candidates}
+                  old_candidates = []
+                  for entry in old_entries:
+                      try:
+                          ob, h, p, ep = parse_hy2(entry["config"])
+                      except Exception:
+                          continue
+                      if ep in tested_endpoints:
+                          continue  # already tested above
+                      tested_endpoints.add(ep)
+                      old_candidates.append({
+                          "protocol": "hysteria2",
+                          "config": entry["config"],
+                          "outbound": ob,
+                          "host": h,
+                          "port": p,
+                          "endpoint": ep,
+                          "countryCode": (entry.get("countryCode") or "xx").lower(),
+                      })
+
+                  kept = 0
+                  offset = len(candidates)
+                  with ThreadPoolExecutor(max_workers=WORKERS) as executor:
+                      results = executor.map(
+                          test_server,
+                          enumerate(old_candidates, start=offset),
+                      )
+                      for item, (latency, status) in zip(old_candidates, results):
+                          if status == "ok":
+                              item["latency"] = latency
+                              working.append(item)
+                              kept += 1
+                  print(f"Previous servers re-tested: {len(old_candidates)}, still working: {kept}")
+              except Exception as exc:
+                  print(f"WARNING: could not re-test previous list: {exc}")
+
           shutil.rmtree(work_dir, ignore_errors=True)
 
-          print(f"Live tests completed in {time.time() - started:.0f}s")
-          print(f"Test results: {dict(stats)}")
-          print(f"Working HY2 servers: {len(working)}")
+          print(f"Total working HY2 servers: {len(working)}")
 
           if len(working) < MIN_SERVERS:
               raise SystemExit(
@@ -562,8 +624,14 @@ jobs:
                   f"at least {MIN_SERVERS} are required. services.json was not changed."
               )
 
-          # Country diversity: select round-robin from country groups, preferring
-          # lower latency. Aim for up to 10 per country before using overflow.
+          if len(working) < TARGET_SERVERS:
+              print(
+                  f"WARNING: only {len(working)} working servers "
+                  f"(target is {TARGET_SERVERS}). Saving all of them."
+              )
+
+          # Country diversity: round-robin from country groups, preferring
+          # lower latency, up to 10 per country before using overflow.
           by_country = defaultdict(list)
           for item in working:
               by_country[item["countryCode"] or "xx"].append(item)
@@ -577,6 +645,7 @@ jobs:
           selected_ids = set()
           countries = sorted(by_country)
 
+          done = False
           for round_index in range(10):
               for country in countries:
                   bucket = by_country[country]
@@ -584,23 +653,20 @@ jobs:
                       item = bucket[round_index]
                       selected.append(item)
                       selected_ids.add(item["endpoint"])
-                      if len(selected) >= MIN_SERVERS:
+                      if len(selected) >= TARGET_SERVERS:
+                          done = True
                           break
-              if len(selected) >= MIN_SERVERS:
+              if done:
                   break
 
-          # If fewer than 100 were reached due to limited country variety,
-          # fill with the fastest remaining unique endpoints.
-          if len(selected) < MIN_SERVERS:
+          # Fill with the fastest remaining unique endpoints.
+          if len(selected) < TARGET_SERVERS:
               remaining = [
                   item for item in working
                   if item["endpoint"] not in selected_ids
               ]
               remaining.sort(key=lambda item: item["latency"])
-              selected.extend(remaining[:MIN_SERVERS - len(selected)])
-
-          if len(selected) < MIN_SERVERS:
-              raise SystemExit("Could not select 100 unique working HY2 servers.")
+              selected.extend(remaining[:TARGET_SERVERS - len(selected)])
 
           # Final ordering by country, then latency.
           selected.sort(
@@ -617,7 +683,9 @@ jobs:
           for item in selected:
               country = item["countryCode"] or "xx"
               country_counts[country] += 1
-              country_name = COUNTRY_NAMES.get(country, country.upper() if country != "xx" else "Unknown")
+              country_name = COUNTRY_NAMES.get(
+                  country, country.upper() if country != "xx" else "Unknown"
+              )
               output.append({
                   "name": f"{country_name} {country_counts[country]}",
                   "config": item["config"],
