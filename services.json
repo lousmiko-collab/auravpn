@@ -1,92 +1,142 @@
 [
   {
     "name": "United Arab Emirates 1",
-    "config": "hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.57:13337?insecure=1&sni=mother-earth.fyi#%40OutlineReleasedKey%20%235",
+    "config": "hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.190:13337?sni=mother-earth.fyi&alpn=h3#%F0%9F%87%A9%F0%9F%87%AA%20Frankfurt%20am%20Main%2023",
     "countryCode": "ae"
   },
   {
     "name": "United Arab Emirates 2",
-    "config": "hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.38:13337?sni=mother-earth.fyi#Бесплатный",
-    "countryCode": "ae"
-  },
-  {
-    "name": "United Arab Emirates 3",
-    "config": "hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.163:13337/?sni=mother-earth.fyi#%23%EF%B8%8F%E2%83%A311@oneclickvpnkeysvless://379b1f28-8109-43bc-9317-8f1f24cdc85b@185.236.8.42:443?encryption=none&fp=firefox&security=tls&serviceName=grpc&sni=edge-tr.lindenpixel.com&type=grpc#%23%EF%B8%8F%E2%83%A312@oneclickvpnkeysvless://16b6e5a8-1b90-42d2-9726-30945bd80f4b@ipfast.kingmna.com:443?encryption=none&fp=chrome&host=looabnetheroijji.global.ssl.fastly.net.&path=%2F&pcs=CD6E838B9BFE31CAB8B3D5C858B0D6223FE84ECE236C1FDB281BE93C302E1E6E&security=tls&sni=community.fastly.steamstatic.com&type=ws#%23%EF%B8%8F%E2%83%A313@oneclickvpnkeysvless://53bbdad4-2f4e-45db-8df4-fa491a6a7227@188.114.98.0:443?encryption=none&fp=chrome&host=freeceshi6.frii.site&path=%2F%3FTELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI%3Fed%3D2560&security=tls&sni=freeceshi6.frii.site&type=ws#%23%EF%B8%8F%E2%83%A314@oneclickvpnkeysvless://a55c7536-980a-4d82-abd0-f14909f2489e@187.7.205.47:443?encryption=none&fp=&host=static-uk.song69.fun&mode=auto&path=%2Fapi%2Fv2%2Fassets&pbk=yhMfSjVFqXJGarYnXw8pTZWcvfqFcc-MwxoCfRPqZwg&security=reality&sni=static-uk.song69.fun&type=xhttp#%23%EF%B8%8F%E2%83%A315@oneclickvpnkeys",
-    "countryCode": "ae"
-  },
-  {
-    "name": "United Arab Emirates 4",
-    "config": "hy2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.82:13337?sni=127.0.0.1&insecure=1#🔒",
-    "countryCode": "ae"
-  },
-  {
-    "name": "United Arab Emirates 5",
-    "config": "hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.190:13337?sni=mother-earth.fyi#%F0%9F%94%B77%40oneclickvpnkeys",
-    "countryCode": "ae"
-  },
-  {
-    "name": "United Arab Emirates 6",
     "config": "hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@uk-tube-01.stre4m.net:13337?insecure=1&security=tls&sni=mother-earth.fyi#%E7%BE%8E%E5%9B%BD+V2CROSS.COM",
     "countryCode": "ae"
   },
   {
+    "name": "United Arab Emirates 3",
+    "config": "hy2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.222:13337?insecure=1&sni=mother-earth.fyi#hysteria2-2074045875",
+    "countryCode": "ae"
+  },
+  {
+    "name": "United Arab Emirates 4",
+    "config": "hy2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.82:13337?insecure=1&sni=128.254.186.82#hysteria2-2076142828",
+    "countryCode": "ae"
+  },
+  {
+    "name": "United Arab Emirates 5",
+    "config": "hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.163:13337?sni=mother-earth.fyi#🇬🇧",
+    "countryCode": "ae"
+  },
+  {
+    "name": "United Arab Emirates 6",
+    "config": "hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.80:13337?auth=900c8c92-1979-4c7c-8f2f-63e87d53d8fe&insecure=1&sni=uk-tube-01.stre4m.net#0122",
+    "countryCode": "ae"
+  },
+  {
     "name": "United Arab Emirates 7",
-    "config": "hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.213:13337?sni=mother-earth.fyi##%EF%B8%8F%E2%83%A33%40oneclickvpnkeys",
+    "config": "hy2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.38:13337?insecure=1&sni=mother-earth.fyi#%F0%9F%87%A6%F0%9F%87%AA%20%E9%98%BF%E8%81%94%E9%85%8B%20%7C%20hy2%20%7C%2004",
+    "countryCode": "ae"
+  },
+  {
+    "name": "United Arab Emirates 8",
+    "config": "hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.113:13337?sni=mother-earth.fyi#Rose%20%7C%20%F0%9F%87%AC%F0%9F%87%A7%20GB%20%7C%20HYSTERIA2%20%7C%2020",
     "countryCode": "ae"
   },
   {
     "name": "Australia 1",
-    "config": "hy2://elysia-hy2-d2d1618c91fa@15.135.59.216:443?auth=elysia-hy2-d2d1618c91fa&downmbps=100&insecure=1&sni=bing.com&upmbps=100#👉🆔@Goodbaye_filtering",
+    "config": "hy2://elysia-hy2-d2d1618c91fa@15.135.59.216:443?insecure=1&sni=bing.com#%F0%9F%87%A6%F0%9F%87%BA%20%E6%BE%B3%E5%A4%A7%E5%88%A9%E4%BA%9A%20%7C%20hy2%20%7C%2001",
     "countryCode": "au"
   },
   {
     "name": "Australia 2",
-    "config": "hysteria2://633bc3be486b646190661ac2387c150a@152.67.115.203:443?sni=www.bing.com&insecure=1&obfs=salamander&obfs-password=850a3fb1cd33a28f12d837578ae1a2e7#%5B565.4ms%20%2B/-3ms%5D%20%F0%9F%87%A6%F0%9F%87%BAAU_4%7C123KB/s%7CR002-260618%2001",
+    "config": "hysteria2://633bc3be486b646190661ac2387c150a@152.67.115.203:443?insecure=1&obfs=salamander&obfs-password=850a3fb1cd33a28f12d837578ae1a2e7&sni=www.bing.com#%F0%9F%87%A6%F0%9F%87%BA%20%E6%BE%B3%E5%A4%A7%E5%88%A9%E4%BA%9A%2001",
     "countryCode": "au"
   },
   {
     "name": "Australia 3",
-    "config": "hysteria2://b42d90fa667942aebc734d60@159.13.55.48:20000?obfs=salamander&obfs-password=b42d90fa667942aebc734d60&sni=hy2-au2.whuiy.xyz#👉🆔@Goodbaye_filtering",
+    "config": "hy2://b42d90fa667942aebc734d60@159.13.55.48:20000?obfs=salamander&obfs-password=b42d90fa667942aebc734d60&sni=hy2-au2.whuiy.xyz#ProxyRift%20091",
     "countryCode": "au"
   },
   {
     "name": "Brazil 1",
-    "config": "hysteria2://z%2FyIxn3sBV03PkAxbnX8rg%3D%3D@137.131.177.121:20000?mport=20000-30000&obfs=salamander&obfs-password=z/yIxn3sBV03PkAxbnX8rg%3D%3D&sni=hy2-br.whuiy.xyz#@Ariston_ch-408ms",
+    "config": "hysteria2://CyG0RFxMjzs41uQD4OLuHQ%3D%3D@150.230.229.100:20000?sni=hy2-br2.whuiy.xyz&obfs=salamander&obfs-password=CyG0RFxMjzs41uQD4OLuHQ==#%E1%B4%9B%E1%B4%87%CA%9F%E1%B4%87%C9%A2%CA%80%E1%B4%80%E1%B4%8D%20%C9%AA%E1%B4%85%20%3D%20%40%EA%9C%B0xx%C9%B4%E1%B4%87%E1%B4%9B%F0%9F%91%BF",
     "countryCode": "br"
   },
   {
     "name": "Brazil 2",
-    "config": "hysteria2://CyG0RFxMjzs41uQD4OLuHQ%3D%3D@150.230.229.100:20000?sni=hy2-br2.whuiy.xyz&obfs=salamander&obfs-password=CyG0RFxMjzs41uQD4OLuHQ%3D%3D#ProxyRift%20301",
+    "config": "hysteria2://z%2FyIxn3sBV03PkAxbnX8rg==@137.131.177.121:20000?mport=20000-30000&obfs=salamander&obfs-password=z%2FyIxn3sBV03PkAxbnX8rg%3D%3D&sni=hy2-br.whuiy.xyz#Rose%20%7C%20%F0%9F%87%A7%F0%9F%87%B7%20BR%20%7C%20HYSTERIA2%20%7C%20877",
     "countryCode": "br"
   },
   {
     "name": "Switzerland 1",
-    "config": "hysteria2://3a702d4d1de4949005d8431220e040fb@152.67.75.161:443?insecure=1&obfs=salamander&obfs-password=c13f29db6a638ad2b211b9ce2669ef27&sni=www.bing.com#%F0%9F%87%A8%F0%9F%87%ADCH_6%7C4.1MB%2Fs%7CR002-260618",
+    "config": "hysteria2://84a506ca5aca505696a454d828420b3f@140.238.213.114:50160?insecure=1&sni=140.238.213.114#0215",
     "countryCode": "ch"
   },
   {
     "name": "Switzerland 2",
-    "config": "hy2://84a506ca5aca505696a454d828420b3f@140.238.213.114:50160?insecure=1&sni=off#hysteria2-1854030070",
+    "config": "hysteria2://3a702d4d1de4949005d8431220e040fb@152.67.75.161:443?insecure=1&obfs=salamander&obfs-password=c13f29db6a638ad2b211b9ce2669ef27&sni=www.bing.com#%F0%9F%87%A8%F0%9F%87%AD%20%E7%91%9E%E5%A3%AB%2001",
     "countryCode": "ch"
   },
   {
+    "name": "Germany 1",
+    "config": "hysteria2://89a4df1a-9b59-42e9-8dea-f859b0161d29@13.143.133.204:443?sni=node.unlocknet.store#0151",
+    "countryCode": "de"
+  },
+  {
+    "name": "Germany 2",
+    "config": "hysteria2://89a4df1a-9b59-42e9-8dea-f859b0161d29@node.codyplus.app:443?headerType=none&encryption=none&sni=node.unlocknet.store#Бесплатный",
+    "countryCode": "de"
+  },
+  {
+    "name": "Germany 3",
+    "config": "hysteria2://vpNJey@179.61.138.145:36264?insecure=1&sni=de2.jey.cc.cd&obfs=salamander&obfs-password=Telegram@vpnjey#0193",
+    "countryCode": "de"
+  },
+  {
+    "name": "Germany 4",
+    "config": "hy2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.57:13337?insecure=1&sni=mother-earth.fyi#hysteria2-2072390265",
+    "countryCode": "de"
+  },
+  {
+    "name": "Germany 5",
+    "config": "hy2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.213:13337?insecure=1&sni=mother-earth.fyi#hysteria2-2074045874",
+    "countryCode": "de"
+  },
+  {
+    "name": "Germany 6",
+    "config": "hysteria2://71c06fbb-13e5-432b-bcbb-51510c7a7934@5.230.174.171:4443?sni=pukpukserver.cakecat.cc#0184",
+    "countryCode": "de"
+  },
+  {
+    "name": "Germany 7",
+    "config": "hysteria2://71c06fbb-13e5-432b-bcbb-51510c7a7934@pukpukserver.cakecat.cc:4443?sni=pukpukserver.cakecat.cc&hop_interval=10#VLESSFORU",
+    "countryCode": "de"
+  },
+  {
+    "name": "Estonia 1",
+    "config": "hy2://89a4df1a-9b59-42e9-8dea-f859b0161d29@w2y31bt.codyone.ru:443?sni=w2y31bt.codyone.ru#43.%20%F0%9F%87%AA%F0%9F%87%AA%20%D0%AD%D1%81%D1%82%D0%BE%D0%BD%D0%B8%D1%8F%20%C2%B7%20hysteria2%20%C2%B7%20552ms",
+    "countryCode": "ee"
+  },
+  {
+    "name": "Estonia 2",
+    "config": "hysteria2://89a4df1a-9b59-42e9-8dea-f859b0161d29@94.183.170.54:443?sni=w2y31bt.codyone.ru#BIN%20%E2%9C%93%20verified%2001.12%2001%3A48%20UTC%20%C2%B7%20HY2%2040",
+    "countryCode": "ee"
+  },
+  {
     "name": "France 1",
-    "config": "hysteria2://dongtaiwang.com@62.210.124.146:22000/?insecure=1&sni=www.microsoft.com#%F0%94%92%B0%E2%80%8E%20%EF%BC%B3%EF%BC%A5%EF%BC%A7%EF%BC%A1%EF%BC%B2%EF%BC%AF",
+    "config": "hy2://github.com%2FAlvin9999-newpac%2Ffanqiang@62.210.147.2:43115?insecure=1&sni=www.microsoft.com#hysteria2-1827145430",
     "countryCode": "fr"
   },
   {
     "name": "France 2",
-    "config": "hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@13.36.234.11:443?insecure=1#hysteria2-1853502854",
+    "config": "hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@13.36.234.11:443?insecure=1&sni=vpn-fr-001.fastervpn.world#hysteria2-1827145246",
     "countryCode": "fr"
   },
   {
     "name": "France 3",
-    "config": "hy2://github.com%2FAlvin9999-newpac%2Ffanqiang@62.210.7.139:60111?insecure=1&sni=%E2%80%A6#hysteria2-1930264641",
+    "config": "hysteria2://dongtaiwang.com@62.210.124.146:22000?sni=www.microsoft.com&insecure=1#%5B513.3ms%20%2B/-4ms%5D%204Nika-da14d33b95",
     "countryCode": "fr"
   },
   {
     "name": "France 4",
-    "config": "hy2://github.com%2FAlvin9999-newpac%2Ffanqiang@62.210.147.2:43115?insecure=1&sni=www.microsoft.com#👉🆔@Goodbaye_filtering",
+    "config": "hy2://github.com%2FAlvin9999-newpac%2Ffanqiang@62.210.7.139:60111?insecure=1&sni=www.bing.com#hysteria2-1853487453",
     "countryCode": "fr"
   },
   {
@@ -96,7 +146,7 @@
   },
   {
     "name": "Hong Kong 1",
-    "config": "hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@202.146.222.174:443?insecure=1&sni=202.146.222.174#hysteria2-1828371633",
+    "config": "hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@202.146.222.174:443?insecure=1&sni=https%25253a%25252f%25252ft.me%25252fwangcai2%2525f0%25259f%252587%2525a8%2525f0%25259f%252587%2525b3#hysteria2-2074642029",
     "countryCode": "hk"
   },
   {
@@ -106,277 +156,347 @@
   },
   {
     "name": "Hong Kong 3",
-    "config": "hysteria2://8294f130408299df8cab08c80bf6f819@24.233.8.109:443?insecure=1&obfs=salamander&obfs-password=c8827ab99e316c5bd414e21afa915ddf&sni=www.bing.com#ProxyRift%20339",
-    "countryCode": "hk"
-  },
-  {
-    "name": "Hong Kong 4",
-    "config": "hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@vpn-hk-004.fastervpn.world:443?insecure=1&security=tls&sni=vpn-hk-004.fastervpn.world#👉🆔@Goodbaye_filtering",
-    "countryCode": "hk"
-  },
-  {
-    "name": "Hong Kong 5",
-    "config": "hysteria2://ePPsH1bMFD@23.141.172.229:50541?insecure=1&sni=is1-ssl.mzstatic.com#ProxyRift%20312",
-    "countryCode": "hk"
-  },
-  {
-    "name": "Hong Kong 6",
-    "config": "hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@202.146.222.29:443?insecure=1&sni=202.146.222.29#hysteria2-1827145886",
-    "countryCode": "hk"
-  },
-  {
-    "name": "Hong Kong 7",
     "config": "hy2://b0917015b656b3dd2286b5633af0c5c1@31.57.248.176:50160?insecure=1&sni=www.bing.com#hysteria2-1853501557",
     "countryCode": "hk"
   },
   {
-    "name": "Hong Kong 8",
-    "config": "hysteria2://eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ@152.32.254.68:5010?insecure=0&sni=nas.aizhzo.com&obfs=salamander&obfs-password=7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9#%40ConfigV2RayNG%20%F0%9F%87%AD%F0%9F%87%B0",
+    "name": "Hong Kong 4",
+    "config": "hysteria2://eBTe6Ax2pUts8oMEWoYVDfnSlHfkLffQ@152.32.254.68:5010?insecure=0&sni=nas.aizhzo.com&obfs=salamander&obfs-password=7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9#🇭🇰",
     "countryCode": "hk"
   },
   {
-    "name": "IR 1",
-    "config": "hysteria2://549766c3-fa5f-471e-8031-ffc1f8d5064f@94.183.164.119:24403?fp=chrome&sni=docs.blog-forme.ru#%40OutlineReleasedKey%20%232",
-    "countryCode": "ir"
+    "name": "Hong Kong 5",
+    "config": "hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@vpn-hk-004.fastervpn.world:443?insecure=1&sni=vpn-hk-004.fastervpn.world#hysteria2-1832764034",
+    "countryCode": "hk"
   },
   {
-    "name": "IR 2",
-    "config": "hysteria2://549766c3-fa5f-471e-8031-ffc1f8d5064f@94.183.164.119:24414?sni=harbor.blog-forme.ru#ProxyRift%20072",
-    "countryCode": "ir"
+    "name": "Hong Kong 6",
+    "config": "hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@202.146.222.29:443?insecure=1&sni=https%253a%252f%252ft.me%252fwangcai2%25e2%2589%25a1%25c6%2592%25c3%25a7%25c2%25bf%25e2%2589%25a1%25c6%2592%25c3%25a7%25e2%2594%2582#hysteria2-2074641991",
+    "countryCode": "hk"
+  },
+  {
+    "name": "Hong Kong 7",
+    "config": "hysteria2://alvin9999.com@quick.634570.xyz:34567#BIN%20%E2%9C%93%20verified%2001.12%2002%3A25%20UTC%20%C2%B7%20HY2%204",
+    "countryCode": "hk"
+  },
+  {
+    "name": "Hong Kong 8",
+    "config": "hysteria2://8294f130408299df8cab08c80bf6f819@24.233.8.109:443?insecure=1&obfs=salamander&obfs-password=c8827ab99e316c5bd414e21afa915ddf&sni=www.bing.com#%F0%9F%87%AD%F0%9F%87%B0%20%E9%A6%99%E6%B8%AF%2003",
+    "countryCode": "hk"
+  },
+  {
+    "name": "Hong Kong 9",
+    "config": "hy2://ePPsH1bMFD@23.141.172.229:50541?insecure=1&sni=is1-ssl.mzstatic.com#hysteria2-2064837207",
+    "countryCode": "hk"
+  },
+  {
+    "name": "Hong Kong 10",
+    "config": "hy2://alvin9999.com@42.200.231.107:34567?sni=quick.634570.xyz#hysteria2-2075683930",
+    "countryCode": "hk"
+  },
+  {
+    "name": "Israel 1",
+    "config": "hy2://f25f19f29ce3fb53a35bf1b35b452a43@129.159.156.109:50160?insecure=1&sni=www.bing.com#137.%20%F0%9F%87%AE%F0%9F%87%B1%20%D0%98%D0%B7%D1%80%D0%B0%D0%B8%D0%BB%D1%8C%20%C2%B7%20hysteria2%20%C2%B7%201624ms",
+    "countryCode": "il"
   },
   {
     "name": "Japan 1",
-    "config": "hysteria2://oracle_hy2_pass_2026@129.225.181.46:8443?insecure=1&sni=bing.com#%40SylphNet%20%7C%201405-09-07%20%23118",
+    "config": "hy2://oracle_hy2_pass_2026@129.225.181.46:8443?insecure=1&sni=129.225.181.46#hysteria2-2075649694",
     "countryCode": "jp"
   },
   {
     "name": "Japan 2",
-    "config": "hy2://u63SxILNwtrQZ7Y1ZrFaZfsA@8.211.175.236:8443?insecure=1&sni=bing.com#hysteria2-1853341683",
+    "config": "hy2://usqmqUKJFIlCmvkCNSY64L3k@8.209.247.109:443?insecure=1#Notorgames_0",
     "countryCode": "jp"
   },
   {
     "name": "Japan 3",
-    "config": "hysteria2://Yuike2026cat@43.130.234.128:8443?insecure=1&sni=43-130-234-128.sslip.io#%F0%9F%87%AF%F0%9F%87%B5%20%E6%97%A5%E6%9C%AC%20%7C%20JPN%20%234",
-    "countryCode": "jp"
-  },
-  {
-    "name": "Japan 4",
-    "config": "hysteria2://36187bef1c708c82fd4099b9d70116ffd8c0f1f5bfd19cbb319eeb67899714f6@jpk.wentibuxiaobuda.xyz:443?insecure=1&sni=jpk.wentibuxiaobuda.xyz#%F0%94%92%B0%E2%80%8E%20%EF%BC%B3%EF%BC%A5%EF%BC%A7%EF%BC%A1%EF%BC%B2%EF%BC%AF",
-    "countryCode": "jp"
-  },
-  {
-    "name": "Japan 5",
-    "config": "hysteria2://36187bef1c708c82fd4099b9d70116ffd8c0f1f5bfd19cbb319eeb67899714f6@156.246.93.237:443?sni=jpk.wentibuxiaobuda.xyz#Rose%20%7C%20%F0%9F%87%AF%F0%9F%87%B5%20JP%20%7C%20HYSTERIA2%20%7C%202863",
-    "countryCode": "jp"
-  },
-  {
-    "name": "Japan 6",
-    "config": "hy2://usqmqUKJFIlCmvkCNSY64L3k@8.209.247.109:443?insecure=1&sni=bing.com#hysteria2-1827145159",
+    "config": "hy2://u63SxILNwtrQZ7Y1ZrFaZfsA@8.211.175.236:8443?insecure=1&sni=8.211.175.236#hysteria2-1853487432",
     "countryCode": "jp"
   },
   {
     "name": "South Korea 1",
-    "config": "hy2://1671a252e2a97dc2bda4e515475931da@132.226.226.189:50160?insecure=1#hysteria2-1828529280",
+    "config": "hy2://maintell@152.70.237.123:2053?insecure=1&sni=bing.comsocks5%3A%2F%2F152.70.237.238%3A3128#hysteria2-2057922477",
     "countryCode": "kr"
   },
   {
     "name": "South Korea 2",
-    "config": "hy2://maintell@152.70.237.123:2053?insecure=1&sni=bing.com#hysteria2-1832881372",
+    "config": "hy2://1671a252e2a97dc2bda4e515475931da@132.226.226.189:50160?insecure=1&sni=132.226.226.189#hysteria2-1853488242",
     "countryCode": "kr"
   },
   {
     "name": "South Korea 3",
-    "config": "hy2://1beb216e3f60aea9555dae60d219a5ca@152.69.231.175:50160?insecure=1#hysteria2-1946062452",
+    "config": "hy2://C0DD7bgChaltqnh%2FT2az6ijM@193.122.106.29:20000?insecure=1&obfs=salamander&obfs-password=C0DD7bgChaltqnh/T2az6ijM&sni=hy2-kr.whuiy.xyz#@Ariston_ch-517ms",
     "countryCode": "kr"
   },
   {
     "name": "South Korea 4",
-    "config": "hy2://C0DD7bgChaltqnh%2FT2az6ijM@193.122.106.29:20000?insecure=1&obfs=salamander&obfs-password=C0DD7bgChaltqnh/T2az6ijM&sni=hy2-kr.whuiy.xyz#👉🆔@Goodbaye_filtering",
-    "countryCode": "kr"
-  },
-  {
-    "name": "South Korea 5",
-    "config": "hysteria2://9cfc9458e48c028ec03ff86ebc71c744@150-230-252-217.liao.kdns.fr:50160?insecure=1&sni=127.0.0.1#ProxyRift%20306",
-    "countryCode": "kr"
-  },
-  {
-    "name": "South Korea 6",
-    "config": "hysteria2://1beb216e3f60aea9555dae60d219a5ca@152-69-231-175.liao.kdns.fr:50160?insecure=1&sni=127.0.0.1#ProxyRift%20305",
+    "config": "hy2://3d7634af8cb2c6cb4bac1c0efad8b43d@152.67.200.82:50160?insecure=1&sni=css.rbxcdn.com#hysteria2-1828374520",
     "countryCode": "kr"
   },
   {
     "name": "KZ 1",
-    "config": "hy2://f4b08bf1-d9bd-4755-aa88-ba922282c608@timewhite655.thebestqas.am:443/?sni=timewhite655.thebestqas.am#LTE/5G",
+    "config": "hysteria2://b71c9fb5-fcdd-427e-816a-15dd2e511829@kz1.my-cdn.org:443/?sni=kz1.my-cdn.org#[🇰🇿",
     "countryCode": "kz"
   },
   {
     "name": "Netherlands 1",
-    "config": "hysteria2://549766c3-fa5f-471e-8031-ffc1f8d5064f@212.34.137.105:443?insecure=0&sni=shorts.blog-forme.ru#%F0%9F%87%B3%F0%9F%87%B1%20Amsterdam%206",
+    "config": "hysteria2://04920673-035c-410d-94e4-5b1469d3fb6f@171.22.183.158:42848?sni=171.22.183.158#ProxyRift%20115",
     "countryCode": "nl"
   },
   {
     "name": "Netherlands 2",
-    "config": "hysteria2://Cqx5aT9Zux@185.200.199.179:54706?sni=185.200.199.179#%F0%9F%8F%B3%20XX%20%7C%20%F0%9F%9F%A2272ms%20%7C%20ermaozi-165",
+    "config": "hy2://00e78e31-8898-4bb9-a772-98338e9721c5@153.52.144.31:443?sni=netherlands.b240i4.apruxdomain.site#hysteria2-2074508518",
     "countryCode": "nl"
   },
   {
     "name": "Netherlands 3",
-    "config": "hy2://d4ca9415f0eac7897472e1e5b86d2e96@promo.betust.net:443?#hysteria2-1910185368",
+    "config": "hy2://d4ca9415f0eac7897472e1e5b86d2e96@50.7.38.243:443?insecure=1&sni=promo.betust.net#hysteria2-1908518020",
     "countryCode": "nl"
   },
   {
     "name": "Netherlands 4",
-    "config": "hysteria2://capadmae6e0190%3AmoJK4Js1rEdUv1eWIqyjX1QB@51.15.16.68:8444?insecure=1&obfs=salamander&obfs-password=HVD1C0uyo38mMz8B&sni=vpn.local#ProxyRift%20294",
+    "config": "hy2://gf1%3Agfhysteria2024@5.129.235.85:443?insecure=1#hysteria2-1853503269",
     "countryCode": "nl"
   },
   {
     "name": "Netherlands 5",
-    "config": "hysteria2://capadmae6e0190%3AmoJK4Js1rEdUv1eWIqyjX1QB@51.15.16.68:8447?insecure=1&obfs=salamander&obfs-password=HVD1C0uyo38mMz8B&sni=vpn.local#ProxyRift%20293",
+    "config": "hysteria2://capadmae6e0190%3AmoJK4Js1rEdUv1eWIqyjX1QB@51.15.16.68:8444?insecure=1&obfs=salamander&obfs-password=HVD1C0uyo38mMz8B&sni=vpn.local#0077",
     "countryCode": "nl"
   },
   {
     "name": "Netherlands 6",
-    "config": "hysteria2://capadmae6e0190%3AmoJK4Js1rEdUv1eWIqyjX1QB@51.15.16.68:8445?insecure=1&obfs=salamander&obfs-password=HVD1C0uyo38mMz8B&sni=vpn.local#👉🆔@Goodbaye_filtering",
+    "config": "hysteria2://capadmae6e0190%3AmoJK4Js1rEdUv1eWIqyjX1QB@51.15.16.68:8445?insecure=1&obfs=salamander&obfs-password=HVD1C0uyo38mMz8B&sni=vpn.local#0092",
     "countryCode": "nl"
   },
   {
     "name": "Netherlands 7",
-    "config": "hysteria2://gf1%3Agfhysteria2024@5.129.235.85:443?insecure=1&sni=www.linux.com#%F0%94%92%B0%E2%80%8E%20%EF%BC%B3%EF%BC%A5%EF%BC%A7%EF%BC%A1%EF%BC%B2%EF%BC%AF",
+    "config": "hysteria2://f282112b-3220-4b07-8d93-fffc35b73e74@50.7.176.238:8444?sni=adam-net3.neurokits.online#BIN%20%E2%9C%93%20verified%2001.12%2002%3A01%20UTC%20%C2%B7%20HY2%2026",
     "countryCode": "nl"
   },
   {
     "name": "Netherlands 8",
-    "config": "hysteria2://HowdyHysteria2023w0W@hysteria.udpgw.com:8443?insecure=1&obfs=salamander&obfs-password=HysteriaHowdy&sni=sni-here.com#%F0%94%92%B0%E2%80%8E%20%EF%BC%B3%EF%BC%A5%EF%BC%A7%EF%BC%A1%EF%BC%B2%EF%BC%AF",
+    "config": "hysteria2://f282112b-3220-4b07-8d93-fffc35b73e74@50.7.178.243:8444?sni=adam-net3.neurokits.online#BIN%20%E2%9C%93%20verified%2001.12%2001%3A57%20UTC%20%C2%B7%20HY2%2030",
     "countryCode": "nl"
   },
   {
     "name": "Netherlands 9",
-    "config": "hysteria2://HowdyHysteria2023w0W@51.15.19.206:8443/?sni=t.me&obfs=salamander&obfs-password=HysteriaHowdy&insecure=1#%F0%94%92%B0%E2%80%8E%20%EF%BC%B3%EF%BC%A5%EF%BC%A7%EF%BC%A1%EF%BC%B2%EF%BC%AF",
+    "config": "hysteria2://f282112b-3220-4b07-8d93-fffc35b73e74@50.7.177.114:8444?sni=adam-net3.neurokits.online#BIN%20%E2%9C%93%20verified%2001.12%2002%3A06%20UTC%20%C2%B7%20HY2%2012",
     "countryCode": "nl"
   },
   {
-    "name": "Romania 1",
-    "config": "hysteria2://6345ee32-7b62-4584-902d-07cfe588a02e@89.37.192.54:443?sni=ro-87-58-205-146.sslip.io#ProxyRift%20257",
-    "countryCode": "ro"
+    "name": "Netherlands 10",
+    "config": "hysteria2://f282112b-3220-4b07-8d93-fffc35b73e74@50.7.177.199:8444?sni=adam-net3.neurokits.online#ProxyRift%20008",
+    "countryCode": "nl"
   },
   {
-    "name": "Romania 2",
-    "config": "hysteria2://gf1%3Agfhysteria2024@185.156.44.99:443?sni=185.156.44.99&insecure=1#%5B642.4ms%20%2B/-1ms%5D%204Jadi-ef994c815f",
+    "name": "Poland 1",
+    "config": "hysteria2://04920673-035c-410d-94e4-5b1469d3fb6f@91.211.27.231:42848?sni=171.22.183.158#%5BOpenRay%5D%20%F0%9F%87%B5%F0%9F%87%B1PL-1",
+    "countryCode": "pl"
+  },
+  {
+    "name": "Romania 1",
+    "config": "hy2://gf1%3Agfhysteria2024@185.156.44.99:443?insecure=1&sni=www.amazon.com#hysteria2-1853488203",
     "countryCode": "ro"
   },
   {
     "name": "Russia 1",
-    "config": "hysteria2://41edb44c8e@103.88.243.142:11592?insecure=1&sni=srv-17e124#%F0%9F%87%B7%F0%9F%87%BA%20%E4%BF%84%E7%BD%97%E6%96%AF%20%7C%20hy2%20%7C%2001",
+    "config": "hysteria2://41edb44c8e@103.88.243.142:11592?insecure=1&sni=srv-17e124.21freedom.net#%5BOpenRay%5D%20%F0%9F%87%B7%F0%9F%87%BARU-8",
+    "countryCode": "ru"
+  },
+  {
+    "name": "Russia 2",
+    "config": "hysteria2://6260affa-b5c5-4bf5-9968-a172032ffd5d@84.54.44.219:9447?security=tls&alpn=h3&insecure=0&sni=hy-chi.velo-vpn.org#🇺🇸",
+    "countryCode": "ru"
+  },
+  {
+    "name": "Russia 3",
+    "config": "hy2://58cdc3b0-6ea8-4995-9329-6b93919b6d7d@edge-ru8.dataload-cdn.ru:8446?sni=edge-ru8.dataload-cdn.ru#4Mohsen-914bfaf9b6",
+    "countryCode": "ru"
+  },
+  {
+    "name": "Russia 4",
+    "config": "hysteria2://58cdc3b0-6ea8-4995-9329-6b93919b6d7d@5.59.206.76:8446?sni=edge-ru8.dataload-cdn.ru#🇩🇪",
+    "countryCode": "ru"
+  },
+  {
+    "name": "Russia 5",
+    "config": "hysteria2://58cdc3b0-6ea8-4995-9329-6b93919b6d7d@5.59.206.76:8445?sni=edge-ru8.dataload-cdn.ru#%F0%9F%87%B7%F0%9F%87%BA%20%40happ_tmn",
     "countryCode": "ru"
   },
   {
     "name": "Sweden 1",
-    "config": "hysteria2://d4ca9415f0eac7897472e1e5b86d2e96@50.7.38.243:443?insecure=1&sni=promo.betust.net#%F0%9F%87%B3%F0%9F%87%B124%40exclavevpn",
+    "config": "hysteria2://d4ca9415f0eac7897472e1e5b86d2e96@promo.betust.net:443?sni=promo.betust.net#ProxyRift%20137",
     "countryCode": "se"
   },
   {
     "name": "Singapore 1",
-    "config": "hysteria2://d042d150716709bb778cc73889cddb02@138.2.89.249:443?insecure=1&obfs=salamander&obfs-password=309502c4a8df10b46fb976d4a8c43f42&sni=www.bing.com#%F0%9F%87%B8%F0%9F%87%ACSG_9%7C395KB%2Fs%7CM003-260806",
+    "config": "hy2://526a1128-7487-11ee-9bca-f23c913c8d2b@490d5ec5-tpneo0-tpw4i4-1pckg.sg7.hyhuawei.com:443?insecure=1&sni=490d5ec5-tpneo0-tpw4i4-1pckg.sg7.hyhuawei.com#4Kian-5cde14fcb0",
     "countryCode": "sg"
   },
   {
     "name": "Singapore 2",
-    "config": "hy2://f87376e17da040ed04c9665ce8972930@138.2.73.238:50160?insecure=1&sni=off#hysteria2-1854030130",
+    "config": "hy2://861726bb-c61a-b0e0-99fa-5ddfdcf21902@c944c8c0-tpneo0-ttxkqc-e06r.sg7.hyhuawei.com:443?insecure=1&sni=c944c8c0-tpneo0-ttxkqc-e06r.sg7.hyhuawei.com#4FreeIran-f0a7a48068",
+    "countryCode": "sg"
+  },
+  {
+    "name": "Singapore 3",
+    "config": "hysteria2://460749c2-bcef-11ee-89fc-f23c913c8d2b@f2f60f6c-tmm5c0-tubliy-1la7v.sg7.hyhuawei.com:443?insecure=1&sni=f2f60f6c-tmm5c0-tubliy-1la7v.sg7.hyhuawei.com#%F0%9F%87%B8%F0%9F%87%AC%20Singapore%2C%20Singapore%20%28Somapah%29%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+    "countryCode": "sg"
+  },
+  {
+    "name": "Singapore 4",
+    "config": "hy2://e4499a62-0cfe-11eb-ad8c-f23c9164ca5d@540694b9-tpneo0-tpftcp-13x18.sg7.hyhuawei.com:443?insecure=1&sni=540694b9-tpneo0-tpftcp-13x18.sg7.hyhuawei.com#hysteria2-2075997979",
+    "countryCode": "sg"
+  },
+  {
+    "name": "Singapore 5",
+    "config": "hy2://e1dee7c0-cff7-11eb-a8bf-f23c91cfbbc9@078d465f-tpneo0-tqdv24-19xg1.sg7.hyhuawei.com:443?insecure=1&sni=078d465f-tpneo0-tqdv24-19xg1.sg7.hyhuawei.com#SG",
+    "countryCode": "sg"
+  },
+  {
+    "name": "Singapore 6",
+    "config": "hysteria2://31676725-b0fd-fed2-c857-2da8ce5a6e4f@4b5512c3-tmm5c0-trnd2c-jjv2.sg7.hyhuawei.com:443?insecure=1&sni=4b5512c3-tmm5c0-trnd2c-jjv2.sg7.hyhuawei.com#%F0%9F%87%B8%F0%9F%87%AC%20Singapore%2C%20Singapore%20%28Somapah%29%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+    "countryCode": "sg"
+  },
+  {
+    "name": "Singapore 7",
+    "config": "hy2://460749c2-bcef-11ee-89fc-f23c913c8d2b@911c764f-tpneo0-tubliy-1la7v.sg7.hyhuawei.com:443?insecure=1&sni=911c764f-tpneo0-tubliy-1la7v.sg7.hyhuawei.com#4Nika-12d249bd0d",
+    "countryCode": "sg"
+  },
+  {
+    "name": "Singapore 8",
+    "config": "hysteria2://861726bb-c61a-b0e0-99fa-5ddfdcf21902@f3a3f2bc-tmm5c0-ttxkqc-e06r.sg7.hyhuawei.com:443?insecure=1&sni=f3a3f2bc-tmm5c0-ttxkqc-e06r.sg7.hyhuawei.com#%F0%9F%87%B8%F0%9F%87%AC%20Singapore%2C%20Singapore%20%28Somapah%29%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+    "countryCode": "sg"
+  },
+  {
+    "name": "Singapore 9",
+    "config": "hysteria2://6857f1bc-f27b-11ea-87ad-f23c913c8d2b@8aea7579-tmm5c0-tzxeoy-hns7.sg7.hyhuawei.com:443?insecure=1&sni=8aea7579-tmm5c0-tzxeoy-hns7.sg7.hyhuawei.com#%F0%9F%87%B8%F0%9F%87%AC%20Singapore%2C%20Singapore%20%28Somapah%29%20%7C%20%5BBL%5D",
+    "countryCode": "sg"
+  },
+  {
+    "name": "Singapore 10",
+    "config": "hy2://8bb68d04-6973-11ee-b518-f23c9164ca5d@99f501e5-tpneo0-tpv2b9-1o8ak.sg7.hyhuawei.com:443?insecure=1&sni=99f501e5-tpneo0-tpv2b9-1o8ak.sg7.hyhuawei.com#4Jadi-90857c8b95",
+    "countryCode": "sg"
+  },
+  {
+    "name": "Singapore 11",
+    "config": "hysteria2://5a4c13ae-6673-11ee-a149-f23c9164ca5d@014dd758-tmm5c0-tpda83-1lkbs.sg7.hyhuawei.com:443?insecure=1&sni=014dd758-tmm5c0-tpda83-1lkbs.sg7.hyhuawei.com#%F0%9F%87%B8%F0%9F%87%AC%20Singapore%2C%20Singapore%20%28Somapah%29%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+    "countryCode": "sg"
+  },
+  {
+    "name": "Singapore 12",
+    "config": "hy2://2e42c1ee-aaaa-11ec-bb74-f23c9164ca5d@cd09688e-tpneo0-twnp5a-ahsb.sg7.hyhuawei.com:443?insecure=1&sni=cd09688e-tpneo0-twnp5a-ahsb.sg7.hyhuawei.com#4Mohsen-0fae54d1cb",
+    "countryCode": "sg"
+  },
+  {
+    "name": "Singapore 13",
+    "config": "hy2://a2313fba-74a6-11ed-a8bf-f23c91cfbbc9@0916dd08-tpneo0-trg4wh-z65w.sg7.hyhuawei.com:443?insecure=1&sni=0916dd08-tpneo0-trg4wh-z65w.sg7.hyhuawei.com#hysteria2-2075925887",
+    "countryCode": "sg"
+  },
+  {
+    "name": "Singapore 14",
+    "config": "hy2://55cce5a4-56b7-11ee-af82-f23c9164ca5d@9762ed19-tpneo0-typ01r-1p0be.sg7.hyhuawei.com:443?insecure=1&sni=9762ed19-tpneo0-typ01r-1p0be.sg7.hyhuawei.com#4Kian-a2888aae49",
+    "countryCode": "sg"
+  },
+  {
+    "name": "Singapore 15",
+    "config": "hy2://5acc7a7c-d7ea-11eb-8673-f23c9164ca5d@f0dc2b4c-tpneo0-u1dz9j-12hj8.sg7.hyhuawei.com:443?insecure=1&sni=f0dc2b4c-tpneo0-u1dz9j-12hj8.sg7.hyhuawei.com#4FreeIran-2d4244dc72",
+    "countryCode": "sg"
+  },
+  {
+    "name": "Singapore 16",
+    "config": "hy2://3be8cba8-b721-11ec-8b04-f23c91cfbbc9@1799c380-tpneo0-twuk0i-1hzyr.sg7.hyhuawei.com:443?insecure=1&sni=1799c380-tpneo0-twuk0i-1hzyr.sg7.hyhuawei.com#4FreeIran-904e1c5ca4",
+    "countryCode": "sg"
+  },
+  {
+    "name": "Singapore 17",
+    "config": "hy2://8d0ec7cc-eefa-11ee-9b59-f23c91cfbbc9@2a977a41-tpneo0-tvb36r-1qwom.sg7.hyhuawei.com:443?insecure=1&sni=2a977a41-tpneo0-tvb36r-1qwom.sg7.hyhuawei.com#4Nika-78c1fb8bb8",
+    "countryCode": "sg"
+  },
+  {
+    "name": "Singapore 18",
+    "config": "hy2://bd515574-3b10-11ee-ac14-f23c9164ca5d@c6f158b6-tpneo0-tu0ezx-1m7l4.sg7.hyhuawei.com:443?insecure=1&sni=c6f158b6-tpneo0-tu0ezx-1m7l4.sg7.hyhuawei.com#hysteria2-2075998401",
+    "countryCode": "sg"
+  },
+  {
+    "name": "Singapore 19",
+    "config": "hysteria2://8bb68d04-6973-11ee-b518-f23c9164ca5d@af0e0bfe-tmm5c0-tpv2b9-1o8ak.sg7.hyhuawei.com:443?insecure=1&sni=af0e0bfe-tmm5c0-tpv2b9-1o8ak.sg7.hyhuawei.com#%F0%9F%87%B8%F0%9F%87%AC%20Singapore%2C%20Singapore%20%28Somapah%29%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
+    "countryCode": "sg"
+  },
+  {
+    "name": "Singapore 20",
+    "config": "hy2://88f6e3c4-1d01-11ef-812c-f23c91cfbbc9@cdfb0dcd-tpneo0-trdynx-1rk9y.sg7.hyhuawei.com:443?insecure=1&sni=cdfb0dcd-tpneo0-trdynx-1rk9y.sg7.hyhuawei.com#hysteria2-2076282606",
+    "countryCode": "sg"
+  },
+  {
+    "name": "Singapore 21",
+    "config": "hysteria2://28213b50-7ed5-11ee-add6-f23c91369f2d@f5094483-tmm5c0-tqgocx-1plv4.sg7.hyhuawei.com:443?insecure=1&sni=f5094483-tmm5c0-tqgocx-1plv4.sg7.hyhuawei.com#%F0%9F%87%B8%F0%9F%87%AC%20Singapore%2C%20Singapore%20%28Somapah%29%20%7C%20%F0%9F%8C%90%20%7C%20%5BBL%5D",
     "countryCode": "sg"
   },
   {
     "name": "Taiwan 1",
-    "config": "hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@160.187.100.109:443?insecure=1&sni=160.187.100.109#hysteria2-1828371613",
+    "config": "hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@vpn-tw-002.fastervpn.world:443?insecure=1&sni=vpn-tw-002.fastervpn.world#hysteria2-1828372442",
     "countryCode": "tw"
   },
   {
     "name": "Taiwan 2",
-    "config": "hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@103.115.109.49:443?insecure=1#hysteria2-1832765000",
+    "config": "hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@103.115.109.49:443?insecure=1&sni=https%3A%2F%2Ft.me%2Fwangcai2%F0%9F%87%A8%F0%9F%87%B3#hysteria2-1828371723",
     "countryCode": "tw"
   },
   {
     "name": "Taiwan 3",
-    "config": "hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@vpn-tw-002.fastervpn.world:443?insecure=1&sni=css.rbxcdn.com#hysteria2-1828373437",
+    "config": "hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@160.187.100.109:443?insecure=1&sni=off#hysteria2-1854030061",
     "countryCode": "tw"
   },
   {
     "name": "United States 1",
-    "config": "hysteria2://YV1sd3tfCZngTtnvRmy7@206.189.229.48:443?insecure=1&obfs=salamander&obfs-password=ZuPf4OcXKvotJdDxlTus&sni=www.microsoft.com#%F0%94%92%B0%E2%80%8E%20%EF%BC%B3%EF%BC%A5%EF%BC%A7%EF%BC%A1%EF%BC%B2%EF%BC%AF",
+    "config": "hy2://AIcYjw5Oc9Rrrr9SGDUBbBIC@38.76.150.108:36712?insecure=1&sni=off#hysteria2-2072176288",
     "countryCode": "us"
   },
   {
     "name": "United States 2",
-    "config": "hysteria2://AIcYjw5Oc9Rrrr9SGDUBbBIC@38.76.150.108:36712?insecure=1&sni=off#👉🆔@Goodbaye_filtering",
+    "config": "hysteria2://fce629d692a7b1ad71a17dae29d8b3c6@172.87.24.53:8443?sni=172.87.24.53&insecure=1#%F0%9F%87%BA%F0%9F%87%B8%20%5B286.8ms%20%2B/-7ms%5D%204Mohsen-e6b5778724",
     "countryCode": "us"
   },
   {
     "name": "United States 3",
-    "config": "hysteria2://fce629d692a7b1ad71a17dae29d8b3c6@172.87.24.53:8443?insecure=1&sni=hy2k2p.local#%F0%94%92%B0%E2%80%8E%20%EF%BC%B3%EF%BC%A5%EF%BC%A7%EF%BC%A1%EF%BC%B2%EF%BC%AF",
+    "config": "hy2://f93486ce-cc84-11ed-9e98-f23c913c8d2b@64.32.13.230:443?insecure=1&sni=d758db8f-tmeqo0-0-1jcwu.los.hyhuawei.com#hysteria2-2078387527",
     "countryCode": "us"
   },
   {
     "name": "United States 4",
-    "config": "hysteria2://4afd4e1b1b0edd429b10d800a1cf64a7@47.89.232.46:8443?insecure=1&security=tls&sni=hysteria2.local#👉🆔@Goodbaye_filtering",
+    "config": "hy2://97e99310d966833f89199f717278256d@198.44.36.240:8443?insecure=1&sni=www.bing.com#@Ariston_ch-93ms",
     "countryCode": "us"
   },
   {
     "name": "United States 5",
-    "config": "hysteria2://9263c76e@37.123.193.151:4942?insecure=1&sni=www.bing.com#%F0%9F%87%BA%F0%9F%87%B8%20United%20States%2C%20Berwyn%20Heights%20%7C%20%5BBL%5D",
+    "config": "hy2://8JyKbwVKjhMSF8b1WjuIpImoXKUCfn6@23.94.78.254:443?insecure=1&sni=dl2.yuanshicheng.com#hysteria2-2074289219",
     "countryCode": "us"
   },
   {
     "name": "United States 6",
-    "config": "hysteria2://8JyKbwVKjhMSF8b1WjuIpImoXKUCfn6@23.94.78.254:443?insecure=1&sni=dl2.yuanshicheng.com#%F0%94%92%B0%E2%80%8E%20%EF%BC%B3%EF%BC%A5%EF%BC%A7%EF%BC%A1%EF%BC%B2%EF%BC%AF",
+    "config": "hysteria2://YV1sd3tfCZngTtnvRmy7@206.189.229.48:443?sni=www.microsoft.com&insecure=1&obfs=salamander&obfs-password=ZuPf4OcXKvotJdDxlTus#%5B323.9ms%20%2B/-3ms%5D%204Jadi-4413a67d9c",
     "countryCode": "us"
   },
   {
     "name": "United States 7",
-    "config": "hy2://gf1%3Agfhysteria2024@66.94.121.46:443?insecure=1&sni=66.94.121.46#hysteria2-1853166912",
+    "config": "hy2://gf1%3Agfhysteria2024@66.94.121.46:443?insecure=1#hysteria2-1853503215",
     "countryCode": "us"
   },
   {
     "name": "United States 8",
-    "config": "hysteria2://0b396097d052915ef304b40d2bda6a2d@179.254.94.184:8443?insecure=1&sni=179.254.94.184#ProxyRift%20311",
+    "config": "hy2://H7mP2xY9kJ4nQ8wR5tF6vB3z@3.16.50.88:443?insecure=1&sni=vpn-us-004.fastervpn.world#hysteria2-2074289217",
     "countryCode": "us"
   },
   {
     "name": "United States 9",
-    "config": "hysteria2://dongtaiwang.com@198.247.124.187:23456?insecure=1&sni=www.bing.com#ProxyRift%20291",
+    "config": "hy2://dongtaiwang.com@198.247.124.187:23456?insecure=1#hysteria2-2074570585",
     "countryCode": "us"
   },
   {
     "name": "United States 10",
-    "config": "hysteria2://PEisy6m-98HcX1TWZt0yXiCS7jRZG4IzKQTXo6k1qb4@48.102.130.17:443?sni=de2.substituteme.space#🇺🇸",
-    "countryCode": "us"
-  },
-  {
-    "name": "United States 11",
-    "config": "hysteria2://PEisy6m-98HcX1TWZt0yXiCS7jRZG4IzKQTXo6k1qb4@de2.substituteme.space:443?sni=de2.substituteme.space#%23359%20%F0%9F%87%BA%F0%9F%87%B8%20US%20%7C%20Ace%20Data%20Centers%20II%20%7C%20%E2%86%936.3%20%E2%86%915.0Mbps%20%7C%2048.102.130.17%20%7C%20DC%C2%B7Clean",
-    "countryCode": "us"
-  },
-  {
-    "name": "United States 12",
-    "config": "hysteria2://7ltdv0p-ThUzWHLNKwejOnmWRVfgq7gswzL34GP_7n8@48.102.229.114:443?sni=der.substituteme.space#%F0%9F%87%BA%F0%9F%87%B8%20%D0%A1%D0%A8%D0%90%20%7C%20%5BKP%5D",
-    "countryCode": "us"
-  },
-  {
-    "name": "United States 13",
-    "config": "hysteria2://6ac6d17d-040c-4fab-940e-8f5d72c3fed6@135.126.21.106:443?insecure=1&sni=de1-balance.rezproffx.ru#%F0%9F%87%A9%F0%9F%87%AA%20%E5%BE%B7%E5%9B%BD%20%7C%20DEU%20%2314",
-    "countryCode": "us"
-  },
-  {
-    "name": "United States 14",
-    "config": "hysteria2://7ltdv0p-ThUzWHLNKwejOnmWRVfgq7gswzL34GP_7n8@der.substituteme.space:443?insecure=0&security=tls&sni=der.substituteme.space#👉🆔@Goodbaye_filtering",
-    "countryCode": "us"
-  },
-  {
-    "name": "United States 15",
-    "config": "hysteria2://6ac6d17d-040c-4fab-940e-8f5d72c3fed6@135.126.21.107:443?sni=de2-balance.rezproffx.ru#%F0%94%92%B0%E2%80%8E%20%EF%BC%B3%EF%BC%A5%EF%BC%A7%EF%BC%A1%EF%BC%B2%EF%BC%AF",
-    "countryCode": "us"
-  },
-  {
-    "name": "United States 16",
-    "config": "hysteria2://https%3A%2F%2Fxship.best@starlink-ft.251313.xyz:443?insecure=1&sni=xship.top#%F0%94%92%B0%E2%80%8E%20%EF%BC%B3%EF%BC%A5%EF%BC%A7%EF%BC%A1%EF%BC%B2%EF%BC%AF",
+    "config": "hy2://6ac6d17d-040c-4fab-940e-8f5d72c3fed6@135.126.21.107:443?sni=de2-balance.rezproffx.ru#Notorgames_0",
     "countryCode": "us"
   }
 ]
